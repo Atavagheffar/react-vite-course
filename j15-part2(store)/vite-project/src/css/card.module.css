@@ -1,0 +1,163 @@
+/* .card {
+  width: 30%;
+  height: 400px;
+  margin-top: 20px;
+  box-shadow: 1px 1px 10px gray;
+  border-radius: 15px;
+  flex-direction: column;
+  display: flex;
+}
+
+.card img {
+  width: 80%;
+  margin: auto;
+  display: block;
+  height: 250px;
+}
+
+.dicons {
+  width: 80%;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.icons {
+  width: 20px;
+  height: 20px;
+  margin-left: 20px;
+} */
+/* ---------------------------------------- */
+
+.card {
+  width: 280px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.imageBox {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #fff;
+}
+
+.imageBox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.cardContent {
+  padding: 16px;
+}
+
+.category {
+  display: inline-block;
+  font-size: 11px;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 5px 9px;
+  border-radius: 5px;
+  text-transform: capitalize;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  height: 48px;
+  overflow: hidden;
+  margin: 12px 0 8px;
+}
+
+.description {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #888;
+  height: 62px;
+  overflow: hidden;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+.rating span:first-child {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.rating span:last-child {
+  color: #999;
+}
+
+.price {
+  font-size: 21px;
+  font-weight: 700;
+  color: #222;
+  margin: 12px 0;
+}
+
+.card hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 14px 0;
+}
+
+.dicons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dicons button {
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cartButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cartButton:hover {
+  background: #1d4ed8;
+}
+
+.detailsButton {
+  width: 42px;
+  background: #f3f4f6;
+  color: #333;
+}
+
+.detailsButton:hover {
+  background: #e5e7eb;
+}
+
+.icons {
+  font-size: 17px;
+}

@@ -26,7 +26,7 @@ const ProductProvider = ({ children }) => {
   //   -----------------------------------
 
   return (
-    <productcontext.Provider value={products}>
+    <productcontext.Provider value={{ products, errorshow }}>
       {children}
     </productcontext.Provider>
   );

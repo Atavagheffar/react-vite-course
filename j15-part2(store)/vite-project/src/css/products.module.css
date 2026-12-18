@@ -1,0 +1,93 @@
+.maincard {
+  width: 70%;
+  height: auto;
+  margin: auto;
+  background-color: bisque;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 15px;
+  padding: 10px auto;
+}
+
+/* ****************************** search bar */
+.dsearch {
+  width: 70%;
+  height: auto;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.dsearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.dsearch input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.dsearch input::placeholder {
+  color: #999;
+}
+
+.dsearch input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.dsearch button {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dsearch button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.dsearch button:active {
+  transform: translateY(0);
+}
+/* ************************************* filter  */
+.category {
+  width: 70%;
+  height: auto;
+  margin: auto;
+  padding: 20px;
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.category li {
+  width: 18%;
+  background-color: rgb(190, 225, 255);
+  border-radius: 15px;
+  text-align: center;
+  padding: 10px;
+}
