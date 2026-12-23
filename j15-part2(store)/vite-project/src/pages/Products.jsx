@@ -1,28 +1,38 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 // import { apiproducts } from "../services/configs";
 import { useProducts } from "../context/Productcontext";
 import Card from "../components/Card";
 import styles from "../css/products.module.css";
+import Loading from "../components/Loading";
+import { categorydata, searchdata } from "../Myfunctions";
 
 const Products = () => {
   const data = useProducts();
-  console.log("data.products", data.products);
+  // console.log("data.products", data.products);
   // ------------------------------------------------
   const [search, setSearch] = useState("");
   const [searchfilter, setSearchFilter] = useState({});
+  const [showproducts, setShowproducts] = useState([]);
   // ------------------------------------------------
   const searchHandeler = () => {
     // console.log("search:", search);
     setSearchFilter({ ...searchfilter, search });
-    // const temp = data.products.filter((item) => item.title.include(search));
-    console.log(searchfilter);
   };
   const categoryHandeler = (event) => {
-    // console.log(event.target.innerText.toLowerCase().trim());
     const category = event.target.innerText.toLowerCase().trim();
     setSearchFilter({ ...searchfilter, category });
-    console.log(searchfilter);
+    // console.log(searchfilter);
   };
+  useEffect(() => {
+    setShowproducts(data.products);
+    let x = searchdata(data.products, searchfilter.search);
+    x = categorydata(x, searchfilter.category);
+    setShowproducts(x);
+    console.log(x);
+
+    // console.log("searchfilter", searchfilter);
+    // console.log("temp", temp);
+  }, [data, searchfilter]);
   // ------------------------------------------------
 
   return (
@@ -47,10 +57,16 @@ const Products = () => {
       {/* ***************** */}
       <div className={styles.maincard}>
         {/* Products */}
-        {!!data.errorshow && <p>{errorshow}</p>}
-        {data.products.lengtا == 0 && !data.errorshow && <Loading />}
+        {!!data.errorshow && (
+          <>
+            <p>خطا در ارتباط با سرور </p>
+            <br />
+            <p>{errorshow}</p>
+          </>
+        )}
+        {data.products.length == 0 && !data.errorshow && <Loading />}
 
-        {data.products.map((item) => (
+        {showproducts.map((item) => (
           <Card key={item.id} data={item} />
         ))}
       </div>
