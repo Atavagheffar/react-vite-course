@@ -5,6 +5,7 @@ import Card from "../components/Card";
 import styles from "../css/products.module.css";
 import Loading from "../components/Loading";
 import { categorydata, searchdata } from "../Myfunctions";
+import { useSearchParams } from "react-router-dom";
 
 const Products = () => {
   const data = useProducts();
@@ -13,17 +14,36 @@ const Products = () => {
   const [search, setSearch] = useState("");
   const [searchfilter, setSearchFilter] = useState({});
   const [showproducts, setShowproducts] = useState([]);
+  const [searchParams, setSearchParams] = useSearchParams();
   // ------------------------------------------------
   const searchHandeler = () => {
     // console.log("search:", search);
     setSearchFilter({ ...searchfilter, search });
   };
   const categoryHandeler = (event) => {
-    const category = event.target.innerText.toLowerCase().trim();
+    if (!search) {
+      setSearch("");
+      setSearchFilter({ ...searchfilter, search });
+    }
+
+    let category = event.target.innerText.toLowerCase().trim();
+    if (category == "all") {
+      category = "";
+    }
     setSearchFilter({ ...searchfilter, category });
     // console.log(searchfilter);
   };
   useEffect(() => {
+    // setSearchParams(searchfilter);
+    const params = {};
+    if (searchfilter.search) {
+      params.search = searchfilter.search;
+    }
+    if (searchfilter.category) {
+      params.category = searchfilter.category;
+    }
+    setSearchParams(params);
+
     setShowproducts(data.products);
     let x = searchdata(data.products, searchfilter.search);
     x = categorydata(x, searchfilter.category);
@@ -42,8 +62,21 @@ const Products = () => {
           type="text"
           placeholder="جستجو محصول"
           value={search}
-          onChange={(e) => setSearch(e.target.value.toLowerCase().trim())}
+          onChange={(e) => {
+            const value = e.target.value.toLowerCase().trim();
+            setSearch(value);
+            // console.log("Input value:", value);
+            if (value === "") {
+              setSearchFilter((prev) => ({
+                // prev = akharin meghdare  state
+                ...prev, // copy krdn data ee prev dar ye object jadid ba hefz category hash
+                search: "",
+              }));
+              // console.log("Search filter cleared!");
+            }
+          }}
         />
+
         <button onClick={searchHandeler}>جستجو</button>
       </div>
       {/* filter category */}
