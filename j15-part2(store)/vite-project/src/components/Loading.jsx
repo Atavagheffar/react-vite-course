@@ -4,7 +4,7 @@ import { ProgressBar } from "react-loader-spinner";
 const Loading = () => {
   return (
     <div>
-      render(
+      {/* render( */}
       <ProgressBar
         visible={true}
         height="80"
@@ -14,7 +14,7 @@ const Loading = () => {
         wrapperStyle={{}}
         wrapperClass=""
       />
-      )
+      {/* ) */}
     </div>
   );
 };

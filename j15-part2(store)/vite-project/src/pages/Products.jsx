@@ -11,10 +11,17 @@ const Products = () => {
   const data = useProducts();
   // console.log("data.products", data.products);
   // ------------------------------------------------
-  const [search, setSearch] = useState("");
-  const [searchfilter, setSearchFilter] = useState({});
-  const [showproducts, setShowproducts] = useState([]);
+  // const [search, setSearch] = useState("");
+  // const [searchfilter, setSearchFilter] = useState({});
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const [search, setSearch] = useState(() => searchParams.get("search") || "");
+
+  const [searchfilter, setSearchFilter] = useState({
+    search: searchParams.get("search") || "",
+    category: searchParams.get("category") || "",
+  });
+  const [showproducts, setShowproducts] = useState([]);
   // ------------------------------------------------
   const searchHandeler = () => {
     // console.log("search:", search);
@@ -34,6 +41,11 @@ const Products = () => {
     // console.log(searchfilter);
   };
   useEffect(() => {
+    const searchp = searchParams.get("search");
+    const categoryp = searchParams.get("category");
+
+    console.log("searchp:", searchp);
+    console.log("categoryp:", categoryp);
     // setSearchParams(searchfilter);
     const params = {};
     if (searchfilter.search) {
@@ -68,7 +80,7 @@ const Products = () => {
             // console.log("Input value:", value);
             if (value === "") {
               setSearchFilter((prev) => ({
-                // prev = akharin meghdare  state
+                // prev = akharin meghdare state
                 ...prev, // copy krdn data ee prev dar ye object jadid ba hefz category hash
                 search: "",
               }));

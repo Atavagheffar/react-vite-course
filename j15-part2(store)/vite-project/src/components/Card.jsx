@@ -4,12 +4,22 @@ import styles from "../css/card.module.css";
 // --------------------------------------------------
 import { FaBasketShopping } from "react-icons/fa6";
 import { TbListDetails } from "react-icons/tb";
+import { useBasket } from "../context/Basketcontex";
 
 // --------------------------------------------------
 
 const Card = ({ data }) => {
   //   console.log(data);
   const { id, title, image, category, description, price, rating } = data;
+
+  const x = useBasket();
+  console.log(x);
+
+  const baskethandler = () => {
+    // console.log("1");
+    x.dispatch({ type: "add", payload: data });
+  };
+
   return (
     // <div className={styles.card}>
     //   <img src={image} alt="" />
@@ -49,7 +59,11 @@ const Card = ({ data }) => {
         <hr />
 
         <div className={styles.dicons}>
-          <button className={styles.cartButton} title="Add to cart">
+          <button
+            className={styles.cartButton}
+            title="Add to cart"
+            onClick={baskethandler}
+          >
             <FaBasketShopping className={styles.icons} />
             Add to Cart
           </button>

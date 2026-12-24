@@ -13,6 +13,11 @@ const ProductProvider = ({ children }) => {
         const res = await apiproducts.get("/products");
         // console.log("res", res);
         setProducts(res);
+        //for fakestoreapi => chon fakestore arraye e mahsolat ro mide vali dummyjson be ma ye json mide ke tosh arraye e mahsolat hastn.
+        // ---------------------------------------
+        // setProducts(res.products);
+        //for dummyjson
+        // --------------------------------------
       } catch (error) {
         setErrorshow(error.message);
       }
